@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiada Patah Balik — 10 Eksperimen Psikologi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #faf8f4;
+      --ink: #1e1e1e;
+      --muted: #66635b;
+      --border: #1e1e1e;
+      --accent: #b83227;
+      --ok: #2e6f40;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Courier Prime', monospace;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      border-bottom: 2px dashed var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button {
+      font-family: 'Courier Prime', monospace;
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.08s ease, background 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    button.primary {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #3a3a3a;
+    }
+
+    button.danger {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.danger:hover:not(:disabled) {
+      background: #92231a;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      flex: 1;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .intro h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 var(--border);
+    }
+
+    .card .num {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .card .tag {
+      font-size: 0.75rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.5rem;
+      color: var(--ink);
+    }
+
+    .stage {
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 1.8rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .stage-header {
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stage-header h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .stage-header p { font-size: 0.9rem; color: var(--muted); }
+
+    .hidden { display: none !important; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      font-family: 'Courier Prime', monospace;
+      font-size: 1rem;
+      padding: 0.9rem;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea { min-height: 220px; resize: vertical; }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 1rem 0;
+      accent-color: var(--ink);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      padding: 0.8rem;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    .result-box {
+      margin-top: 1.4rem;
+      padding: 1.2rem;
+      border: 2px dashed var(--border);
+      background: var(--bg);
+    }
+
+    .result-box h3 { margin-bottom: 0.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .shake { animation: shake 0.2s linear; }
+
+    .big-red-wrap {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    .big-red {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 5px solid #6b1a14;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 0 #6b1a14;
+    }
+    .big-red:active {
+      box-shadow: 0 2px 0 #6b1a14;
+      transform: translateY(6px);
+    }
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .door-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+    .door-btn {
+      height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    #focus-arena {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      background: #fff;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      margin: 1rem 0;
+      touch-action: none;
+    }
+    #focus-dot {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+      cursor: crosshair;
+    }
+    #distraction-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+
+    canvas#receipt-canvas { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="goHome()">[ TIADA PATAH BALIK ]</div>
+  <div class="header-actions">
+    <button id="btn-home" class="hidden" onclick="goHome()">← Menu Utama</button>
+    <button id="btn-sound" onclick="toggleSound()">Bunyi: ON</button>
+  </div>
+</header>
+
+<main>
+  <!-- MENU UTAMA -->
+  <section id="view-menu">
+    <div class="intro">
+      <h1>Bilik Tanpa Undo</h1>
+      <p>10 eksperimen psikologi ringkas. Tiada log masuk. Setiap keputusan boleh dicetak sebagai resit.</p>
+    </div>
+    <div class="grid" id="menu-grid"></div>
+  </section>
+
+  <!-- PENTAS EKSPERIMEN -->
+  <section id="view-stage" class="hidden">
+    <div class="stage" id="stage-box">
+      <div class="stage-header">
+        <h2 id="exp-title"></h2>
+        <p id="exp-desc"></p>
+      </div>
+      <div id="exp-body"></div>
+      <div id="exp-result" class="result-box hidden"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Eksperimen disimpan secara tempatan (localStorage). Setiap resit dijana dalam format .PNG tanpa pelayan luar.
+</footer>
+
+<canvas id="receipt-canvas"></canvas>
+
+<script>
+/* =========================
+   1. WEB AUDIO API ENGINE
+   ========================= */
+let soundEnabled = true;
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btn-sound').textContent = `Bunyi: ${soundEnabled ? 'ON' : 'OFF'}`;
+  if (soundEnabled) playClick();
+}
+
+function playKeystroke(isSpace = false) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const bufferSize = ctx.sampleRate * 0.03;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = isSpace ? 450 : 1200 + Math.random() * 500;
+  filter.Q.value = 1.5;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(isSpace ? 0.25 : 0.18, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noise.start(now);
+}
+
+function playBell() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(1480, now);
+  gain.gain.setValueAtTime(0.14, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.45);
+}
+
+function playWarning() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(150, now);
+  osc.frequency.exponentialRampToValueAtTime(80, now + 0.16);
+  gain.gain.setValueAtTime(0.16, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.18);
+}
+
+function playClick() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(520, now);
+  osc.frequency.exponentialRampToValueAtTime(220, now + 0.04);
+  gain.gain.setValueAtTime(0.12, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.045);
+}
+
+/* =========================
+   2. RECEIPT PNG GENERATOR
+   (Rekaan Estetik Versi Pertama + toBlob Stabil)
+   ========================= */
+function wrapText(ctx, text, maxWidth) {
+  const paragraphs = text.split('\n');
+  const lines = [];
+  for (const p of paragraphs) {
+    if (!p.trim()) { lines.push(''); continue; }
+    const words = p.split(' ');
+    let current = '';
+    for (const w of words) {
+      const test = current ? current + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+  }
+  return lines;
+}
+
+function downloadReceipt(
+  filename,
+  title,
+  linesArray,
+  statsArray = [],
+  quote = '"Ketidaksempurnaan adalah bukti kita mencuba."',
+  footerNote = '*** TIADA BUTANG UNDO ***'
+) {
+  playBell();
+  const canvas = document.getElementById('receipt-canvas');
+  const ctx = canvas.getContext('2d');
+  const scale = 2; // Resolusi tinggi supaya tajam
+  const width = 560;
+  const pad = 42;
+  const lineH = 26;
+
+  ctx.font = '18px "Courier Prime", "Courier New", monospace';
+  let wrapped = [];
+  for (const l of linesArray) {
+    wrapped = wrapped.concat(wrapText(ctx, l, width - pad * 2));
+  }
+
+  const bodyHeight = Math.max(wrapped.length * lineH, 70);
+  const statsHeight = statsArray.length * 28;
+  const height = 160 + bodyHeight + 50 + statsHeight + 170;
+
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  ctx.scale(scale, scale);
+
+  // Latar belakang kertas
+  ctx.fillStyle = '#fcfbf7';
+  ctx.fillRect(0, 0, width, height);
+
+  // Gerigi Atas & Bawah
+  ctx.strokeStyle = '#d3cdc0';
+  ctx.lineWidth = 2;
+  const toothW = 18;
+  const toothH = 12;
+
+  ctx.beginPath();
+  for (let x = 0; x <= width; x += toothW) {
+    ctx.lineTo(x, 2);
+    ctx.lineTo(x + toothW / 2, 2 + toothH);
+  }
+  ctx.stroke();
+
+  ctx.beginPath();
+  for (let x = 0; x <= width; x += toothW) {
+    ctx.lineTo(x, height - 2);
+    ctx.lineTo(x + toothW / 2, height - 2 - toothH);
+  }
+  ctx.stroke();
+
+  // Tajuk Besar (Serif)
+  ctx.fillStyle = '#181818';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 34px Georgia, "Times New Roman", serif';
+  ctx.fillText('TIADA PATAH BALIK', width / 2, 62);
+
+  // Sub-tajuk & Tarikh
+  ctx.font = '13px "Courier Prime", "Courier New", monospace';
+  ctx.fillStyle = '#2c2c2c';
+  ctx.fillText(title.toUpperCase(), width / 2, 88);
+  const tarikh = new Date().toLocaleString('ms-MY', {
+    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  }).toUpperCase();
+  ctx.fillText(tarikh, width / 2, 110);
+
+  // Garisan putus-putus
+  const drawDashedLine = (yPos) => {
+    ctx.save();
+    ctx.strokeStyle = '#181818';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(pad, yPos);
+    ctx.lineTo(width - pad, yPos);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  drawDashedLine(132);
+
+  // Isi Resit
+  ctx.textAlign = 'left';
+  ctx.font = '18px "Courier Prime", "Courier New", monospace';
+  ctx.fillStyle = '#181818';
+  let y = 172;
+  for (const line of wrapped) {
+    ctx.fillText(line, pad, y);
+    y += lineH;
+  }
+
+  y = Math.max(y + 24, 172 + bodyHeight + 10);
+  drawDashedLine(y);
+  y += 34;
+
+  // Baris Statistik (Label Kiri, Nilai Kanan)
+  for (const [label, val] of statsArray) {
+    ctx.textAlign = 'left';
+    ctx.font = '15px "Courier Prime", "Courier New", monospace';
+    ctx.fillStyle = '#3a3a3a';
+    ctx.fillText(label.toUpperCase(), pad, y);
+
+    ctx.textAlign = 'right';
+    ctx.font = 'bold 15px "Courier Prime", "Courier New", monospace';
+    ctx.fillStyle = '#181818';
+    ctx.fillText(String(val).toUpperCase(), width - pad, y);
+    y += 28;
+  }
+
+  // Quote Italic
+  if (quote) {
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 14px "Courier Prime", "Courier New", monospace';
+    ctx.fillStyle = '#2c2c2c';
+    ctx.fillText(quote, width / 2, y + 16);
+    y += 40;
+  } else {
+    y += 16;
+  }
+
+  // Barcode Tinggi
+  ctx.fillStyle = '#181818';
+  const barPattern = [4, 2, 1, 2, 3, 1, 2, 4, 2, 1, 3, 2, 1, 2, 4, 1, 2, 3, 1, 2, 1, 4, 2, 3, 1, 2, 4, 1, 2];
+  let bx = width / 2 - 140;
+  for (let i = 0; i < barPattern.length; i++) {
+    const bw = barPattern[i] * 2;
+    if (i % 2 === 0) ctx.fillRect(bx, y, bw, 46);
+    bx += bw + 4;
+  }
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.font = '12px "Courier Prime", "Courier New", monospace';
+  ctx.fillStyle = '#4a4a4a';
+  ctx.fillText(footerNote, width / 2, y + 70);
+
+  // Muat turun stabil guna toBlob
+  canvas.toBlob(function(blob) {
+    if (!blob) {
+      alert('Gagal menjana resit. Cuba buka fail ini guna Google Chrome atau Edge.');
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
+}
+
+/* =========================
+   3. STATE & EXPERIMENTS
+   ========================= */
+let activeTimers = [];
+function clearTimers() {
+  activeTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
+  activeTimers = [];
+}
+
+const EXPERIMENTS = [
+  { id: 'meja', num: '01', title: 'Meja Jujur', tag: 'Tamak vs Pemurah', desc: 'Tentukan berapa banyak wang maya yang mahu disimpan atau digandakan untuk pemain seterusnya.' },
+  { id: 'taip', num: '02', title: 'Mesin Taip Tanpa Backspace', tag: 'Penerimaan Diri', desc: 'Tulis luahan atau cerita pendek. Kekunci Backspace, Delete & Ctrl+Z telah dikunci.' },
+  { id: 'butang', num: '03', title: 'Butang Merah 60 Saat', tag: 'Kawalan Diri', desc: 'Jangan tekan butang merah ini selama 60 saat. Boleh tahan ke?' },
+  { id: 'kotak', num: '04', title: 'Kotak Rahsia 3 Saat', tag: 'Rasa Ingin Tahu', desc: 'Pilih kepastian yang tenang (Kotak A) atau risiko tidak dijangka (Kotak B).' },
+  { id: 'tali', num: '05', title: 'Tali Tarik Ego', tag: 'Sunk Cost Fallacy', desc: 'Bar kemajuan semakin perlahan. Berapa lama kau sanggup terus menunggu?' },
+  { id: 'cermin', num: '06', title: 'Cermin Keputusan 5 Saat', tag: 'Analysis Paralysis', desc: 'Dilema hidup pelik. Masa cuma 5 saat untuk membuat keputusan.' },
+  { id: 'masa', num: '07', title: 'Pengukur Masa Tanpa Nama', tag: 'Altruism', desc: 'Dermakan sebahagian daripada 100 saat maya untuk pelawat seterusnya.' },
+  { id: 'fokus', num: '08', title: 'Ujian Fokus Titik Tunggal', tag: 'Perhatian', desc: 'Kekalkan kursor/sentuhan pada titik hitam sambil menghadapi gangguan.' },
+  { id: 'kapsul', num: '09', title: 'Kapsul Jujur Satu Ayat', tag: 'Self-Compassion', desc: 'Tulis satu perkara yang membuat kau rasa bersalah minggu ini, lalu lepaskannya.' },
+  { id: 'pintu', num: '10', title: 'Pintu Keluar Terakhir', tag: 'FOMO', desc: '5 pintu misteri. Kau cuma boleh buka satu; 4 lagi akan dikunci kekal.' }
+];
+
+function renderMenu() {
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
+  EXPERIMENTS.forEach(exp => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openExperiment(exp.id);
+    card.innerHTML = `
+      <div>
+        <div class="num">EKSPERIMEN #${exp.num}</div>
+        <h3>${exp.title}</h3>
+        <p>${exp.desc}</p>
+      </div>
+      <div class="tag">Fokus: ${exp.tag} →</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function goHome() {
+  clearTimers();
+  playClick();
+  document.getElementById('view-menu').classList.remove('hidden');
+  document.getElementById('view-stage').classList.add('hidden');
+  document.getElementById('btn-home').classList.add('hidden');
+}
+
+function showResult(html) {
+  const box = document.getElementById('exp-result');
+  box.innerHTML = html;
+  box.classList.remove('hidden');
+}
+
+function openExperiment(id) {
+  clearTimers();
+  playClick();
+  const exp = EXPERIMENTS.find(e => e.id === id);
+  document.getElementById('view-menu').classList.add('hidden');
+  document.getElementById('view-stage').classList.remove('hidden');
+  document.getElementById('btn-home').classList.remove('hidden');
+  document.getElementById('exp-title').textContent = `#${exp.num} — ${exp.title}`;
+  document.getElementById('exp-desc').textContent = exp.desc;
+  const res = document.getElementById('exp-result');
+  res.classList.add('hidden');
+  res.innerHTML = '';
+  const body = document.getElementById('exp-body');
+
+  if (id === 'meja') initMeja(body);
+  else if (id === 'taip') initTaip(body);
+  else if (id === 'butang') initButang(body);
+  else if (id === 'kotak') initKotak(body);
+  else if (id === 'tali') initTali(body);
+  else if (id === 'cermin') initCermin(body);
+  else if (id === 'masa') initMasa(body);
+  else if (id === 'fokus') initFokus(body);
+  else if (id === 'kapsul') initKapsul(body);
+  else if (id === 'pintu') initPintu(body);
+}
+
+/* 01: MEJA JUJUR */
+function initMeja(body) {
+  let pool = parseFloat(localStorage.getItem('tpb_pool') || '60');
+  if (pool < 10) pool = 100;
+  body.innerHTML = `
+    <div class="stats-row">
+      <span>Ditinggalkan pemain sebelum ini: <strong>RM ${pool.toFixed(2)}</strong></span>
+    </div>
+    <label>Jumlah yang kau nak <strong>SIMPAN</strong>: <strong id="mj-keep">RM 0.00</strong></label>
+    <input type="range" id="mj-slider" min="0" max="${pool}" step="5" value="${Math.floor(pool / 2)}" />
+    <div class="stats-row">
+      <span>Simpan: <strong id="mj-k2"></strong></span>
+      <span>Tinggalkan (digandakan x2): <strong id="mj-l2"></strong></span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="mj-submit">Sahkan Keputusan</button>
+    </div>
+  `;
+  const slider = document.getElementById('mj-slider');
+  const update = () => {
+    const keep = parseFloat(slider.value);
+    const leave = pool - keep;
+    document.getElementById('mj-keep').textContent = `RM ${keep.toFixed(2)}`;
+    document.getElementById('mj-k2').textContent = `RM ${keep.toFixed(2)}`;
+    document.getElementById('mj-l2').textContent = `RM ${leave.toFixed(2)} → RM ${(leave * 2).toFixed(2)}`;
+  };
+  slider.oninput = update;
+  update();
+
+  document.getElementById('mj-submit').onclick = () => {
+    const keep = parseFloat(slider.value);
+    const leave = pool - keep;
+    const nextPool = leave * 2;
+    localStorage.setItem('tpb_pool', nextPool < 10 ? 100 : nextPool);
+    const status = leave === 0 ? 'Rantaian TERPUTUS (Tamak)' : (keep === 0 ? 'Pemurah Maksimum' : 'Seimbang / Sederhana');
+    playBell();
+    showResult(`
+      <h3>Keputusan: ${status}</h3>
+      <p>Kau menyimpan <strong>RM ${keep.toFixed(2)}</strong> dan meninggalkan <strong>RM ${leave.toFixed(2)}</strong> (menjadi RM ${nextPool.toFixed(2)} untuk orang seterusnya).</p>
+      <div class="actions">
+        <button class="primary" id="dl-meja">Muat Turun Resit (.PNG)</button>
+      </div>
+    `);
+    document.getElementById('dl-meja').onclick = () => downloadReceipt(
+      'resit-meja-jujur.png',
+      'Rekod Eksperimen Meja Jujur',
+      [`Keputusan: ${status}.`, `Baki yang ditinggalkan telah digandakan menjadi RM ${nextPool.toFixed(2)} untuk pelawat seterusnya.`],
+      [
+        ['Jumlah Diterima', `RM ${pool.toFixed(2)}`],
+        ['Disimpan', `RM ${keep.toFixed(2)}`],
+        ['Ditinggalkan', `RM ${leave.toFixed(2)}`],
+        ['Nilai x2 Seterusnya', `RM ${nextPool.toFixed(2)}`]
+      ],
+      '"Kejujuran diuji ketika tiada siapa yang memerhati."'
+    );
+  };
+}
+
+/* 02: MESIN TAIP TANPA BACKSPACE */
+function initTaip(body) {
+  let blocked = 0;
+  body.innerHTML = `
+    <textarea id="tp-area" placeholder="Mula menaip... tiada ruang untuk memadam."></textarea>
+    <div class="stats-row">
+      <span>Perkataan: <strong id="tp-words">0</strong></span>
+      <span>Cubaan memadam disekat: <strong id="tp-blocked">0</strong></span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="tp-dl">Muat Turun Resit (.PNG)</button>
+    </div>
+  `;
+  const area = document.getElementById('tp-area');
+  const stage = document.getElementById('stage-box');
+  area.addEventListener('keydown', e => {
+    const isUndo = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z';
+    if (e.key === 'Backspace' || e.key === 'Delete' || isUndo) {
+      e.preventDefault();
+      blocked++;
+      document.getElementById('tp-blocked').textContent = blocked;
+      playWarning();
+      stage.classList.remove('shake');
+      void stage.offsetWidth;
+      stage.classList.add('shake');
+    } else if (e.key === 'Enter') {
+      playBell();
+    } else if (e.key.length === 1) {
+      playKeystroke(e.key === ' ');
+    }
+  });
+  area.addEventListener('input', () => {
+    const w = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+    document.getElementById('tp-words').textContent = w;
+  });
+  document.getElementById('tp-dl').onclick = () => {
+    const txt = area.value.trim() || '(Kertas kosong. Kadang-kadang diam itu sendiri adalah sebuah cerita.)';
+    const wordCount = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+    downloadReceipt(
+      'resit-mesin-taip.png',
+      'Rekod Mesin Taip Tanpa Backspace',
+      [txt],
+      [
+        ['Jumlah Perkataan', wordCount],
+        ['Cubaan Padam (Backspace)', `${blocked} kali`]
+      ],
+      '"Ketidaksempurnaan adalah bukti kita mencuba."'
+    );
+  };
+}
+
+/* 03: BUTANG MERAH 60 SAAT */
+function initButang(body) {
+  let timeLeft = 60;
+  let running = false;
+  body.innerHTML = `
+    <div class="timer-display" id="bt-timer">60s</div>
+    <div class="big-red-wrap">
+      <button class="big-red" id="bt-red">JANGAN<br>TEKAN</button>
+    </div>
+    <div class="actions" style="justify-content:center;">
+      <button class="primary" id="bt-start">Mula Cabaran 60 Saat</button>
+    </div>
+  `;
+  const timerEl = document.getElementById('bt-timer');
+  const finish = (won, pressedAt) => {
+    clearTimers();
+    running = false;
+    const msg = won ? 'Tahap Kesabaran Tinggi!' : `Kau mengalah pada saat ke-${60 - pressedAt}.`;
+    won ? playBell() : playWarning();
+    showResult(`
+      <h3>${msg}</h3>
+      <div class="actions"><button class="primary" id="dl-bt">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-bt').onclick = () => downloadReceipt(
+      'resit-butang-merah.png',
+      'Rekod Butang Merah 60 Saat',
+      [msg],
+      [
+        ['Keputusan', won ? 'BERJAYA TAHAN 60S' : 'TERTEKAN'],
+        ['Masa Bertahan', `${won ? 60 : (60 - pressedAt)} saat`]
+      ],
+      '"Kadang-kadang kemenangan terbesar adalah tidak melakukan apa-apa."'
+    );
+  };
+  document.getElementById('bt-start').onclick = () => {
+    if (running) return;
+    running = true;
+    timeLeft = 60;
+    timerEl.textContent = `${timeLeft}s`;
+    playClick();
+    const t = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) finish(true, 0);
+    }, 1000);
+    activeTimers.push(t);
+  };
+  document.getElementById('bt-red').onclick = () => {
+    if (!running) { playWarning(); return; }
+    finish(false, timeLeft);
+  };
+}
+
+/* 04: KOTAK RAHSIA 3 SAAT */
+function initKotak(body) {
+  body.innerHTML = `
+    <div class="choice-grid">
+      <button class="door-btn" id="kx-a">KOTAK A<br><small>(Kepastian Tenang)</small></button>
+      <button class="door-btn" id="kx-b">KOTAK B<br><small>(Risiko Rawak)</small></button>
+    </div>
+  `;
+  const notes = [
+    'Kosong. Kadang-kadang rasa ingin tahu memang tak berbalas.',
+    'Ayat Deep: "Yang kau cari di luar sana, selalunya sudah ada dalam diam."'
+  ];
+  const pick = (box) => {
+    playBell();
+    const isB = box === 'B';
+    const text = isB ? notes[Math.floor(Math.random() * notes.length)] : 'Fakta Tenang: Hari ini lebih baik daripada semalam yang kau fikirkan.';
+    showResult(`
+      <h3>Kau membuka Kotak ${box}</h3>
+      <p>${text}</p>
+      <div class="actions"><button class="primary" id="dl-kx">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-kx').onclick = () => downloadReceipt(
+      'resit-kotak-rahsia.png',
+      'Rekod Kotak Rahsia 3 Saat',
+      [text],
+      [
+        ['Pilihan Kotak', `Kotak ${box}`],
+        ['Profil Keputusan', isB ? 'Pencari Risiko' : 'Pencari Kepastian']
+      ],
+      '"Rasa ingin tahu adalah langkah pertama ke arah penemuan."'
+    );
+  };
+  document.getElementById('kx-a').onclick = () => pick('A');
+  document.getElementById('kx-b').onclick = () => pick('B');
+}
+
+/* 05: TALI TARIK EGO */
+function initTali(body) {
+  let progress = 0;
+  let secs = 0;
+  body.innerHTML = `
+    <div style="border:2px solid var(--border); height:28px; background:#fff; margin:1rem 0;">
+      <div id="tl-bar" style="height:100%; width:0%; background:var(--ink);"></div>
+    </div>
+    <p>Masa menunggu: <strong id="tl-sec">0s</strong> | Kemajuan: <strong id="tl-pct">0%</strong></p>
+    <div class="actions">
+      <button class="primary" id="tl-stop">Berhenti & Ambil Resit</button>
+    </div>
+  `;
+  const t = setInterval(() => {
+    secs++;
+    progress = Math.min(99.9, progress + (100 - progress) * 0.06);
+    document.getElementById('tl-bar').style.width = `${progress}%`;
+    document.getElementById('tl-sec').textContent = `${secs}s`;
+    document.getElementById('tl-pct').textContent = `${progress.toFixed(1)}%`;
+  }, 500);
+  activeTimers.push(t);
+  document.getElementById('tl-stop').onclick = () => {
+    clearTimers();
+    playBell();
+    showResult(`
+      <h3>Kau bertahan selama ${secs} unit masa (${progress.toFixed(1)}%).</h3>
+      <p>Sunk cost fallacy berlaku bila kita terus menunggu cuma sebab dah alang-alang mula.</p>
+      <div class="actions"><button class="primary" id="dl-tl">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-tl').onclick = () => downloadReceipt(
+      'resit-tali-tarik-ego.png',
+      'Rekod Tali Tarik Ego',
+      ['Sunk cost fallacy berlaku apabila kita terus bertahan semata-mata kerana sudah melaburkan masa.'],
+      [
+        ['Masa Bertahan', `${secs} unit`],
+        ['Kemajuan Akhir', `${progress.toFixed(1)}%`]
+      ],
+      '"Tahu bila perlu berhenti juga satu kebijaksanaan."'
+    );
+  };
+}
+
+/* 06: CERMIN KEPUTUSAN 5 SAAT */
+function initCermin(body) {
+  let left = 5;
+  let done = false;
+  body.innerHTML = `
+    <div class="timer-display" id="cm-t">5s</div>
+    <p style="text-align:center; margin-bottom:1rem;">Pilih satu dalam masa 5 saat:</p>
+    <div class="choice-grid">
+      <button class="door-btn" id="cm-1">Tahu TARIKH<br>kau akan mati</button>
+      <button class="door-btn" id="cm-2">Tahu CARA<br>kau akan mati</button>
+    </div>
+  `;
+  const finish = (choice) => {
+    if (done) return;
+    done = true;
+    clearTimers();
+    playBell();
+    const label = choice || 'Tamat Masa (Overthinking)';
+    showResult(`
+      <h3>Keputusan: ${label}</h3>
+      <div class="actions"><button class="primary" id="dl-cm">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-cm').onclick = () => downloadReceipt(
+      'resit-cermin-keputusan.png',
+      'Rekod Cermin Keputusan 5 Saat',
+      [`Pilihan di bawah tekanan masa: ${label}.`],
+      [
+        ['Pilihan', label],
+        ['Baki Masa', `${left} saat`]
+      ],
+      '"Tidak memilih juga adalah satu pilihan."'
+    );
+  };
+  const t = setInterval(() => {
+    left--;
+    document.getElementById('cm-t').textContent = `${left}s`;
+    if (left <= 0) finish(null);
+  }, 1000);
+  activeTimers.push(t);
+  document.getElementById('cm-1').onclick = () => finish('Tahu Tarikh Mati');
+  document.getElementById('cm-2').onclick = () => finish('Tahu Cara Mati');
+}
+
+/* 07: PENGUKUR MASA TANPA NAMA */
+function initMasa(body) {
+  body.innerHTML = `
+    <p>Kau diberi <strong>100 saat</strong> masa maya. Berapa saat mahu didermakan untuk sesi pelawat seterusnya?</p>
+    <input type="range" id="ms-slider" min="0" max="100" value="50" />
+    <div class="stats-row">
+      <span>Simpan: <strong id="ms-keep">50s</strong></span>
+      <span>Derma: <strong id="ms-give">50s</strong></span>
+    </div>
+    <button class="primary" id="ms-ok">Sahkan</button>
+  `;
+  const sl = document.getElementById('ms-slider');
+  sl.oninput = () => {
+    document.getElementById('ms-keep').textContent = `${100 - sl.value}s`;
+    document.getElementById('ms-give').textContent = `${sl.value}s`;
+  };
+  document.getElementById('ms-ok').onclick = () => {
+    const give = parseInt(sl.value);
+    const keep = 100 - give;
+    playBell();
+    showResult(`
+      <h3>Kau menderma ${give}s dan menyimpan ${keep}s.</h3>
+      <div class="actions"><button class="primary" id="dl-ms">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-ms').onclick = () => downloadReceipt(
+      'resit-pengukur-masa.png',
+      'Rekod Pengukur Masa Tanpa Nama',
+      ['Sebahagian masa maya telah diagihkan tanpa mengetahui siapa penerimanya.'],
+      [
+        ['Masa Didermakan', `${give} saat`],
+        ['Masa Disimpan', `${keep} saat`]
+      ],
+      '"Masa yang dikongsi sentiasa lebih bermakna."'
+    );
+  };
+}
+
+/* 08: UJIAN FOKUS TITIK TUNGGAL */
+function initFokus(body) {
+  let score = 0;
+  let dx = 2.4, dy = 1.9, x = 50, y = 50;
+  let hovering = false;
+  body.innerHTML = `
+    <div id="focus-arena">
+      <div id="distraction-toast" class="hidden">Ada notifikasi baru! Jangan pandang.</div>
+      <div id="focus-dot"></div>
+    </div>
+    <div class="stats-row">
+      <span>Markah Fokus: <strong id="fk-score">0</strong></span>
+      <button class="primary" id="fk-done">Tamat & Ambil Resit</button>
+    </div>
+  `;
+  const arena = document.getElementById('focus-arena');
+  const dot = document.getElementById('focus-dot');
+  const toast = document.getElementById('distraction-toast');
+  dot.onmouseenter = () => hovering = true;
+  dot.onmouseleave = () => hovering = false;
+  dot.ontouchstart = () => hovering = true;
+  dot.ontouchend = () => hovering = false;
+
+  const t = setInterval(() => {
+    const w = arena.clientWidth, h = arena.clientHeight;
+    x += dx; y += dy;
+    if (x < 20 || x > w - 20) dx *= -1;
+    if (y < 20 || y > h - 20) dy *= -1;
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    if (hovering) {
+      score++;
+      document.getElementById('fk-score').textContent = score;
+    }
+    if (Math.random() < 0.015) {
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 1800);
+    }
+  }, 30);
+  activeTimers.push(t);
+
+  document.getElementById('fk-done').onclick = () => {
+    clearTimers();
+    playBell();
+    showResult(`
+      <h3>Markah Fokus Akhir: ${score}</h3>
+      <div class="actions"><button class="primary" id="dl-fk">Muat Turun Resit (.PNG)</button></div>
+    `);
+    document.getElementById('dl-fk').onclick = () => downloadReceipt(
+      'resit-ujian-fokus.png',
+      'Rekod Ujian Fokus Titik Tunggal',
+      ['Dalam dunia yang penuh gangguan, perhatian penuh adalah mata wang paling mahal.'],
+      [
+        ['Markah Fokus', `${score} mata`]
+      ],
+      '"Di mana perhatian berada, di situlah tenaga mengalir."'
+    );
+  };
+}
+
+/* 09: KAPSUL JUJUR SATU AYAT */
+function initKapsul(body) {
+  body.innerHTML = `
+    <input type="text" id="kp-in" maxlength="100" placeholder="Satu benda kau rasa bersalah minggu ni..." />
+    <div class="actions">
+      <button class="danger" id="kp-rip">Koyakkan & Lepaskan</button>
+    </div>
+  `;
+  document.getElementById('kp-rip').onclick = () => {
+    const val = document.getElementById('kp-in').value.trim() || '(Tidak dinyatakan)';
+    playWarning();
+    document.getElementById('kp-in').value = '';
+    showResult(`
+      <h3>Telah Dilepaskan.</h3>
+      <p>Ayat tersebut telah dikoyakkan secara simbolik. Maafkan diri kau sendiri.</p>
+      <div class="actions"><button class="primary" id="dl-kp">Muat Turun Resit Pelepasan (.PNG)</button></div>
+    `);
+    document.getElementById('dl-kp').onclick = () => downloadReceipt(
+      'resit-kapsul-jujur.png',
+      'Rekod Kapsul Jujur Satu Ayat',
+      ['Satu beban telah dikoyakkan secara simbolik dan tidak lagi disimpan dalam sistem.'],
+      [
+        ['Status', 'DILEPASKAN'],
+        ['Panjang Ayat', `${val.length} aksara`]
+      ],
+      '"Bermula semula dengan tenang."'
+    );
+  };
+}
+
+/* 10: PINTU KELUAR TERAKHIR */
+function initPintu(body) {
+  let chosen = null;
+  const secrets = [
+    'Pemandangan matahari terbenam yang tenang.',
+    'Satu cawan kopi panas di hari hujan.',
+    'Bilik kosong tanpa bunyi notifikasi.',
+    'Suara orang yang kau rindu berkata "jaga diri".',
+    'Ketenangan kerana tidak tahu apa di balik pintu lain.'
+  ];
+  body.innerHTML = `<div class="door-grid" id="pt-grid"></div>`;
+  const grid = document.getElementById('pt-grid');
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'door-btn';
+    btn.innerHTML = `PINTU ${i}`;
+    btn.onclick = () => {
+      if (chosen) return;
+      chosen = i;
+      playBell();
+      grid.querySelectorAll('button').forEach((b, idx) => {
+        if (idx + 1 !== i) { b.disabled = true; b.innerHTML = `DIKUNCI`; }
+        else { b.classList.add('primary'); b.innerHTML = `DIBUKA`; }
+      });
+      const text = secrets[i - 1];
+      showResult(`
+        <h3>Kau membuka Pintu ${i}</h3>
+        <p>${text}</p>
+        <div class="actions"><button class="primary" id="dl-pt">Muat Turun Resit (.PNG)</button></div>
+      `);
+      document.getElementById('dl-pt').onclick = () => downloadReceipt(
+        'resit-pintu-terakhir.png',
+        'Rekod Pintu Keluar Terakhir',
+        [text],
+        [
+          ['Pintu Dibuka', `Pintu #${i}`],
+          ['Pintu Dikunci', '4 pintu kekal']
+        ],
+        '"Kadang-kadang kita tenang bukan kerana tahu semua jawapan."'
+      );
+    };
+    grid.appendChild(btn);
+  }
+}
+
+renderMenu();
+</script>
+</body>
+</html>
